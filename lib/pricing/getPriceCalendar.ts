@@ -21,6 +21,24 @@ export interface PriceCalendarNight {
   minimumNights: number;
   sourceLabel: string;
   availability: NightAvailability;
+
+  /**
+   * Campos usados pelo calendário editável do admin.
+   * Aditivos - nenhum campo acima foi removido.
+   */
+  isManualPrice: boolean;
+  manualPriceOverride: number | null;
+  manualMinimumNightsOverride: number | null;
+  specialRuleName: string | null;
+
+  /**
+   * Só preenchido quando `availability === "manual"`.
+   * O motivo é admin-only (nunca sai deste caminho de
+   * leitura - ver lib/availability/getManualAvailabilityBlocks.ts,
+   * que deliberadamente não lê esta coluna).
+   */
+  manualBlockId: string | null;
+  manualBlockReason: string | null;
 }
 
 export interface PriceCalendar {
@@ -62,6 +80,24 @@ function isInside(
   }>
 ): boolean {
   return periods.some(
+    (period) =>
+      date >= period.startDate &&
+      date < period.endDateExclusive
+  );
+}
+
+interface ManualBlockedPeriod {
+  id: string;
+  startDate: string;
+  endDateExclusive: string;
+  reason: string | null;
+}
+
+function findMatchingManualBlock(
+  date: string,
+  periods: ManualBlockedPeriod[]
+): ManualBlockedPeriod | undefined {
+  return periods.find(
     (period) =>
       date >= period.startDate &&
       date < period.endDateExclusive
@@ -120,7 +156,7 @@ export async function getPriceCalendar(
     supabase
       .from("manual_availability_blocks")
       .select(
-        "start_date, end_date_exclusive"
+        "id, start_date, end_date_exclusive, reason"
       )
       .eq("property_id", propertyId)
       .eq("active", true)
@@ -142,7 +178,8 @@ export async function getPriceCalendar(
     try {
       airbnbPeriods =
         await getAirbnbBlockedPeriods(
-          propertyId
+          propertyId,
+          { fresh: true }
         );
     } catch {
       warnings.push(
@@ -157,13 +194,19 @@ export async function getPriceCalendar(
     );
   }
 
-  const manualPeriods = (
+  const manualPeriods: ManualBlockedPeriod[] = (
     manualBlocksResult.data ?? []
   ).map((row) => ({
+    id: String(row.id),
     startDate: String(row.start_date),
     endDateExclusive: String(
       row.end_date_exclusive
     ),
+    reason:
+      row.reason === null ||
+      row.reason === undefined
+        ? null
+        : String(row.reason),
   }));
 
   const nights: PriceCalendarNight[] = [];
@@ -195,6 +238,7 @@ export async function getPriceCalendar(
         config.dynamicRulesEnabled,
       siteDiscountPercent:
         config.siteDiscountPercent,
+      weekendPrice: config.weekendPrice,
     });
 
     const sourceLabel = result.isManualPrice
@@ -202,6 +246,12 @@ export async function getPriceCalendar(
       : result.specialRule
         ? result.specialRule.name
         : "Preço-base";
+
+    const matchingManualBlock =
+      findMatchingManualBlock(
+        date,
+        manualPeriods
+      );
 
     nights.push({
       date,
@@ -213,14 +263,25 @@ export async function getPriceCalendar(
       sitePrice: result.finalPrice,
       minimumNights: result.minimumNights,
       sourceLabel,
-      availability: isInside(
-        date,
-        manualPeriods
-      )
+      availability: matchingManualBlock
         ? "manual"
         : isInside(date, airbnbPeriods)
           ? "airbnb"
           : "livre",
+
+      isManualPrice: result.isManualPrice,
+      manualPriceOverride:
+        overrides.manualPrices[date] ?? null,
+      manualMinimumNightsOverride:
+        overrides.manualMinimumNights[date] ??
+        null,
+      specialRuleName:
+        result.specialRule?.name ?? null,
+
+      manualBlockId:
+        matchingManualBlock?.id ?? null,
+      manualBlockReason:
+        matchingManualBlock?.reason ?? null,
     });
   }
 

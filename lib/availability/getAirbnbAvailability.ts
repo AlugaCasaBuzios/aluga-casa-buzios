@@ -206,8 +206,26 @@ function parseBlockedPeriods(
   );
 }
 
+/**
+ * Tempo máximo de espera pelo iCal do Airbnb. Sem isso, um calendário
+ * lento/instável poderia travar a página inteira (já aconteceu com a
+ * tela de preços do admin).
+ */
+const FETCH_TIMEOUT_MS = 8000;
+
+export interface GetAirbnbBlockedPeriodsOptions {
+  /**
+   * true: ignora o cache do Next e busca sempre direto do Airbnb
+   * (usado pelo admin, que precisa comparar com o estado real agora).
+   * false/omitido: usa o cache de dados do Next (site público, onde
+   * um atraso de alguns minutos é aceitável).
+   */
+  fresh?: boolean;
+}
+
 export async function getAirbnbBlockedPeriods(
-  propertyId: string
+  propertyId: string,
+  options?: GetAirbnbBlockedPeriodsOptions
 ): Promise<AirbnbBlockedPeriod[]> {
   const calendarUrl =
     getAirbnbCalendarUrl(propertyId);
@@ -216,21 +234,38 @@ export async function getAirbnbBlockedPeriods(
     return [];
   }
 
-  const response = await fetch(
-    calendarUrl,
-    {
-      next: {
-        /**
-         * Atualiza o calendário a cada hora.
-         */
-        revalidate: 3600,
-      },
-      headers: {
-        Accept:
-          "text/calendar,text/plain;q=0.9,*/*;q=0.8",
-      },
-    }
+  const controller = new AbortController();
+  const timeoutId = setTimeout(
+    () => controller.abort(),
+    FETCH_TIMEOUT_MS
   );
+
+  let response: Response;
+
+  try {
+    response = await fetch(
+      calendarUrl,
+      {
+        signal: controller.signal,
+        ...(options?.fresh
+          ? { cache: "no-store" as const }
+          : {
+              next: {
+                /**
+                 * Site público: atraso de até 15 min é aceitável.
+                 */
+                revalidate: 900,
+              },
+            }),
+        headers: {
+          Accept:
+            "text/calendar,text/plain;q=0.9,*/*;q=0.8",
+        },
+      }
+    );
+  } finally {
+    clearTimeout(timeoutId);
+  }
 
   if (!response.ok) {
     throw new Error(

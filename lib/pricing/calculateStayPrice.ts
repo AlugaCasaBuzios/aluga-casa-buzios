@@ -100,6 +100,12 @@ export interface StayPriceInput {
    * não recebe desconto.
    */
   siteDiscountPercent?: number;
+
+  /**
+   * Preço fixo de sexta e sábado, definido
+   * no painel.
+   */
+  weekendPrice?: number;
 }
 
 export interface StayNightPrice {
@@ -239,6 +245,7 @@ export function calculateStayPrice({
   manualMinimumNights = {},
   dynamicRulesEnabled = false,
   siteDiscountPercent,
+  weekendPrice,
 }: StayPriceInput): StayPriceResult {
   const checkInDate =
     parseDateOnly(checkIn);
@@ -322,6 +329,7 @@ export function calculateStayPrice({
         specialPricingRules,
         dynamicRulesEnabled,
         siteDiscountPercent,
+        weekendPrice,
       });
 
     nightlyPrices.push({

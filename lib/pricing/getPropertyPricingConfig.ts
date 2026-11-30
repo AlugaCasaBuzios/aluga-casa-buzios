@@ -11,6 +11,7 @@ export interface PropertyPricingConfig {
   maximumPrice?: number;
   siteDiscountPercent: number;
   dynamicRulesEnabled: boolean;
+  weekendPrice?: number;
   source: "supabase" | "properties";
 }
 
@@ -22,6 +23,7 @@ type PropertyPricingRow = {
   maximum_price: unknown;
   site_discount_percent: unknown;
   dynamic_rules_enabled: unknown;
+  weekend_price: unknown;
 };
 
 function toPositiveNumber(
@@ -136,7 +138,8 @@ export async function getPropertyPricingConfig(
         minimum_price,
         maximum_price,
         site_discount_percent,
-        dynamic_rules_enabled
+        dynamic_rules_enabled,
+        weekend_price
       `)
       .eq("property_id", property.id)
       .eq("active", true)
@@ -210,6 +213,11 @@ export async function getPropertyPricingConfig(
     const dynamicRulesEnabled =
       row.dynamic_rules_enabled === true;
 
+    const weekendPrice =
+      toPositiveNumber(
+        row.weekend_price
+      );
+
     if (
       minimumPrice !== undefined &&
       maximumPrice !== undefined &&
@@ -225,6 +233,7 @@ export async function getPropertyPricingConfig(
         minimumNights,
         siteDiscountPercent,
         dynamicRulesEnabled,
+        weekendPrice,
         source: "supabase",
       };
     }
@@ -237,6 +246,7 @@ export async function getPropertyPricingConfig(
       maximumPrice,
       siteDiscountPercent,
       dynamicRulesEnabled,
+      weekendPrice,
       source: "supabase",
     };
   } catch (error) {

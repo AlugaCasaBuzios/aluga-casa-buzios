@@ -201,6 +201,7 @@ export async function getPropertyQuote(
       manualMinimumNights: dateOverrides.manualMinimumNights,
       dynamicRulesEnabled: pricingConfig.dynamicRulesEnabled,
       siteDiscountPercent: pricingConfig.siteDiscountPercent,
+      weekendPrice: pricingConfig.weekendPrice,
     });
 
     const availabilityConfirmed =
@@ -220,6 +221,7 @@ export async function getPropertyQuote(
           minimumPrice: pricingConfig.minimumPrice ?? null,
           maximumPrice: pricingConfig.maximumPrice ?? null,
           siteDiscountPercent: pricingConfig.siteDiscountPercent,
+          weekendPrice: pricingConfig.weekendPrice ?? null,
         },
         pricingSource: pricingConfig.source,
         specialPricingSource: specialPricingConfig.source,

@@ -167,7 +167,13 @@ export default function RootLayout({
         />
       </head>
 
-      <body>
+      {/*
+        suppressHydrationWarning: o script da <head> (tema) já altera
+        document.documentElement antes da hidratação; o <body> herda o
+        mesmo risco de mismatch (classe/estilo aplicados por extensões
+        do navegador ou pelo próprio script antes do React montar).
+      */}
+      <body suppressHydrationWarning>
         <ThemeController />
 
         <script

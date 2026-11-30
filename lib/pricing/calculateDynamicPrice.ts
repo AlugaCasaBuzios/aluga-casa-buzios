@@ -10,6 +10,7 @@ import {
 export interface PriceAdjustment {
   type:
     | "weekday"
+    | "weekend"
     | "special-period"
     | "last-minute"
     | "advance-booking"
@@ -101,6 +102,19 @@ export interface DynamicPriceInput {
    * 10 = diária 10% abaixo do valor cadastrado.
    */
   siteDiscountPercent?: number;
+
+  /**
+   * Preço fixo de sexta e sábado, definido
+   * no painel. Substitui só o multiplicador
+   * de dia da semana (não os ajustes de
+   * antecedência, ocupação ou vão órfão, que
+   * continuam valendo por cima quando as
+   * regras automáticas estiverem ligadas).
+   * Vale mesmo com as regras automáticas
+   * desligadas - é uma configuração direta
+   * da casa, como o preço-base.
+   */
+  weekendPrice?: number;
 }
 
 export interface DynamicPriceResult {
@@ -272,6 +286,11 @@ function getWeekdayLabel(
   return labels[weekday] ?? "Dia da semana";
 }
 
+function isFridayOrSaturday(date: Date): boolean {
+  const weekday = date.getUTCDay();
+  return weekday === 5 || weekday === 6;
+}
+
 function normalizeDiscountPercent(
   value: number | undefined
 ): number {
@@ -332,6 +351,7 @@ export function calculateDynamicPrice({
     localSpecialPricingRules,
   dynamicRulesEnabled = false,
   siteDiscountPercent,
+  weekendPrice,
 }: DynamicPriceInput): DynamicPriceResult {
   if (
     !Number.isFinite(basePrice) ||
@@ -474,6 +494,29 @@ export function calculateDynamicPrice({
       },
       adjustments
     );
+  } else if (
+    weekendPrice !== undefined &&
+    Number.isFinite(weekendPrice) &&
+    weekendPrice > 0 &&
+    isFridayOrSaturday(targetDate)
+  ) {
+    /*
+     * Substitui só o multiplicador de dia da semana.
+     * Os ajustes de antecedência/ocupação/vão órfão
+     * abaixo continuam sendo aplicados normalmente
+     * por cima deste valor, exatamente como já fazem
+     * hoje sobre o resultado do multiplicador de dia
+     * da semana. Vale mesmo com as regras automáticas
+     * desligadas - é uma configuração direta da casa.
+     */
+    adjustments.push({
+      type: "weekend",
+      label: "Preço de fim de semana",
+      valueBefore: calculatedPrice,
+      valueAfter: weekendPrice,
+    });
+
+    calculatedPrice = weekendPrice;
   } else if (useDynamicRules) {
     const weekday =
       targetDate.getUTCDay();

@@ -161,6 +161,7 @@ export default function RootLayout({
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <script
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var p=window.location.pathname;var root=document.documentElement;if(p.indexOf('/admin')===0||p.indexOf('/equipe')===0){root.classList.remove('dark');root.dataset.theme='light';return;}var saved=localStorage.getItem('aluga-casa-buzios:theme');var theme=(saved==='light'||saved==='dark'||saved==='system')?saved:'system';var dark=theme==='dark'||(theme==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);root.classList.toggle('dark',dark);root.dataset.theme=theme;}catch(e){}})();`,
           }}

@@ -1,0 +1,458 @@
+{
+ "casa": {
+  "nome": {
+   "pt": "Casa no Canal · Aretê",
+   "es": "Casa en el Canal · Aretê",
+   "en": "Canal House · Aretê"
+  },
+  "lema": {
+   "pt": "Piscina de frente para o canal, vaga de lancha e pôr do sol no Condomínio Aretê.",
+   "es": "Piscina frente al canal, amarre para lancha y atardecer en el Condominio Aretê.",
+   "en": "Canal-front pool, private boat slip and sunsets at Aretê."
+  },
+  "wifiRede": null,
+  "wifiSenha": null,
+  "checkin": "16:00",
+  "checkout": "11:00",
+  "inNota": {
+   "pt": "fechadura inteligente",
+   "es": "cerradura inteligente",
+   "en": "smart lock"
+  },
+  "outNota": {
+   "pt": "até as 11h",
+   "es": "hasta las 11h",
+   "en": "by 11 am"
+  },
+  "whatsapp": "+55 24 99828-8846",
+  "equipe": "Aluga Casa Búzios",
+  "horarioAtendimento": {
+   "pt": "Respondemos em até 1 hora pelo chat do Airbnb ou WhatsApp",
+   "es": "Respondemos en hasta 1 hora por el chat de Airbnb o WhatsApp",
+   "en": "We reply within 1 hour via Airbnb chat or WhatsApp"
+  },
+  "referencia": "Búzios, RJ",
+  "endereco": "Condomínio Aretê · Av. José Bento Ribeiro Dantas, 9059 · Armação dos Búzios, RJ"
+ },
+ "temas": [
+  {
+   "id": "chegada",
+   "tab": "estadia",
+   "i": "key",
+   "t": {
+    "pt": "Chegada",
+    "es": "Llegada",
+    "en": "Arrival"
+   },
+   "b": [
+    {
+     "pt": "Check-in a partir das 16h.",
+     "es": "Check-in desde las 16h.",
+     "en": "Check-in from 4 pm."
+    },
+    {
+     "pt": "Na portaria do condomínio, informe o nome da reserva. Os documentos e a placa do carro precisam ter sido enviados antes, pelo chat.",
+     "es": "En la portería del condominio, informa el nombre de la reserva. Los documentos y la patente del auto deben enviarse antes por el chat.",
+     "en": "At the gate, give the reservation name. IDs and car plates must be sent beforehand in the chat."
+    },
+    {
+     "pt": "A entrada é por fechadura inteligente: a senha chega pelo app do Airbnb.",
+     "es": "El ingreso es con cerradura inteligente: el código llega por la app de Airbnb.",
+     "en": "Entry is by smart lock: the code arrives in the Airbnb app."
+    }
+   ]
+  },
+  {
+   "id": "comochegar",
+   "tab": "estadia",
+   "i": "pin",
+   "t": {
+    "pt": "Como chegar",
+    "es": "Cómo llegar",
+    "en": "Getting here"
+   },
+   "b": [
+    {
+     "addr": true
+    },
+    {
+     "pt": "O endereço é o da entrada do Condomínio Aretê.",
+     "es": "La dirección es la entrada del Condominio Aretê.",
+     "en": "The address is the Aretê community entrance."
+    }
+   ]
+  },
+  {
+   "id": "saida",
+   "tab": "estadia",
+   "i": "door",
+   "t": {
+    "pt": "Saída",
+    "es": "Salida",
+    "en": "Check-out"
+   },
+   "b": [
+    {
+     "pt": "Checkout até as 11h.",
+     "es": "Check-out hasta las 11h.",
+     "en": "Check-out by 11 am."
+    },
+    {
+     "pt": "Deixe a louça lavada e o lixo no local indicado.",
+     "es": "Deja la vajilla lavada y la basura en el lugar indicado.",
+     "en": "Leave dishes washed and trash in the indicated place."
+    },
+    {
+     "pt": "Desligue o ar-condicionado, as luzes e feche o gás da churrasqueira.",
+     "es": "Apaga el aire y las luces y cierra el gas de la parrilla.",
+     "en": "Turn off the AC and lights and shut the barbecue gas."
+    },
+    {
+     "pt": "Feche as portas: a fechadura tranca sozinha.",
+     "es": "Cierra las puertas: la cerradura se traba sola.",
+     "en": "Close the doors: the lock locks itself."
+    }
+   ]
+  },
+  {
+   "id": "estacionamento",
+   "tab": "estadia",
+   "i": "car",
+   "t": {
+    "pt": "Carro e lancha",
+    "es": "Auto y lancha",
+    "en": "Car and boat"
+   },
+   "b": [
+    {
+     "pt": "Garagem para 4 carros.",
+     "es": "Garaje para 4 autos.",
+     "en": "Garage for 4 cars."
+    },
+    {
+     "pt": "Vaga de lancha exclusiva, em frente à piscina.",
+     "es": "Amarre exclusivo para lancha, frente a la piscina.",
+     "en": "Private boat slip in front of the pool."
+    },
+    {
+     "pt": "As praias ficam a partir de 7,5 km: o ideal é vir de carro.",
+     "es": "Las playas están a partir de 7,5 km: lo ideal es venir en auto.",
+     "en": "Beaches start at 7.5 km: a car is the best way around."
+    }
+   ]
+  },
+  {
+   "id": "dicas",
+   "tab": "estadia",
+   "i": "info",
+   "t": {
+    "pt": "Bom saber",
+    "es": "Bueno saber",
+    "en": "Good to know"
+   },
+   "b": [
+    {
+     "pt": "A rede de esgoto de Búzios é sensível: não jogue papel higiênico, lenço umedecido nem fio dental no vaso.",
+     "es": "La red cloacal de Búzios es sensible: no tires papel, toallitas ni hilo dental al inodoro.",
+     "en": "Búzios' sewage is sensitive: don't flush paper, wipes or dental floss."
+    },
+    {
+     "pt": "Há câmeras de segurança apenas na área externa da casa.",
+     "es": "Hay cámaras de seguridad solo en el exterior de la casa.",
+     "en": "There are security cameras outdoors only."
+    }
+   ]
+  },
+  {
+   "id": "regras",
+   "tab": "estadia",
+   "i": "list",
+   "t": {
+    "pt": "Regras da casa",
+    "es": "Reglas de la casa",
+    "en": "House rules"
+   },
+   "b": [
+    {
+     "pt": "Máximo de 8 hóspedes, incluindo crianças e bebês.",
+     "es": "Máximo 8 huéspedes, incluidos niños y bebés.",
+     "en": "Up to 8 guests, including children and babies."
+    },
+    {
+     "pt": "Visitantes precisam ser informados com antecedência, para a portaria.",
+     "es": "Las visitas deben informarse con anticipación para la portería.",
+     "en": "Visitors must be announced in advance for the gate."
+    },
+    {
+     "pt": "Silêncio das 22h às 8h, por regra do condomínio.",
+     "es": "Silencio de 22h a 8h, por regla del condominio.",
+     "en": "Quiet hours 10 pm to 8 am, per community rules."
+    },
+    {
+     "pt": "Sem festas e eventos. Por favor, não se sente molhado nos sofás.",
+     "es": "Sin fiestas ni eventos. Por favor, no te sientes mojado en los sillones.",
+     "en": "No parties or events. Please don't sit on the sofas while wet."
+    }
+   ]
+  },
+  {
+   "id": "quartos",
+   "tab": "casa",
+   "i": "bed",
+   "t": {
+    "pt": "Suítes",
+    "es": "Suites",
+    "en": "Suites"
+   },
+   "b": [
+    {
+     "pt": "Térreo: suíte 1 com cama king; suíte 2 com bicama (2 camas de solteiro).",
+     "es": "Planta baja: suite 1 con cama king; suite 2 con cama nido (2 individuales).",
+     "en": "Ground floor: suite 1 with a king bed; suite 2 with a trundle (2 singles)."
+    },
+    {
+     "pt": "Segundo andar: suítes 3 e 4 com cama queen. Há também um lavabo.",
+     "es": "Planta alta: suites 3 y 4 con cama queen. También hay un toilette.",
+     "en": "Upper floor: suites 3 and 4 with queen beds. There's also a powder room."
+    },
+    {
+     "pt": "Roupa de cama e banho inclusas. Trocas extras sob pedido, com taxa de lavanderia.",
+     "es": "Ropa de cama y baño incluidas. Cambios extra a pedido, con tasa de lavandería.",
+     "en": "Bed and bath linen included. Extra changes on request, with a laundry fee."
+    }
+   ]
+  },
+  {
+   "id": "piscina",
+   "tab": "casa",
+   "i": "pool",
+   "t": {
+    "pt": "Piscina e canal",
+    "es": "Piscina y canal",
+    "en": "Pool and canal"
+   },
+   "b": [
+    {
+     "pt": "A piscina fica de frente para o canal, sem proteção entre os dois: crianças sempre acompanhadas de um adulto.",
+     "es": "La piscina está frente al canal, sin protección entre ambos: niños siempre con un adulto.",
+     "en": "The pool faces the canal with no barrier between them: children must always be supervised."
+    },
+    {
+     "pt": "Nada de vidro na área da piscina.",
+     "es": "Nada de vidrio en el área de la piscina.",
+     "en": "No glass around the pool."
+    },
+    {
+     "pt": "Há chuveiro externo para depois do banho.",
+     "es": "Hay ducha exterior para después del baño.",
+     "en": "There's an outdoor shower for after swimming."
+    }
+   ]
+  },
+  {
+   "id": "churrasco",
+   "tab": "casa",
+   "i": "fire",
+   "t": {
+    "pt": "Área gourmet",
+    "es": "Quincho",
+    "en": "Outdoor kitchen"
+   },
+   "b": [
+    {
+     "pt": "Churrasqueira a gás, sem carvão, e mesa grande ao ar livre.",
+     "es": "Parrilla a gas, sin carbón, y mesa grande al aire libre.",
+     "en": "Gas barbecue, no charcoal, and a large outdoor table."
+    },
+    {
+     "pt": "Ao terminar, feche o botão da churrasqueira e o registro do gás.",
+     "es": "Al terminar, cierra la perilla de la parrilla y la llave del gas.",
+     "en": "When done, turn off the burner and the gas valve."
+    }
+   ]
+  },
+  {
+   "id": "equip",
+   "tab": "casa",
+   "i": "plug",
+   "t": {
+    "pt": "Equipamentos",
+    "es": "Equipamiento",
+    "en": "Appliances"
+   },
+   "b": [
+    {
+     "pt": "Ar-condicionado e ventilador de teto nos ambientes; cortinas blackout.",
+     "es": "Aire acondicionado y ventilador de techo; cortinas blackout.",
+     "en": "AC and ceiling fans; blackout curtains."
+    },
+    {
+     "pt": "Smart TV com efeito de cinema na sala, Wi-Fi e conexão por cabo.",
+     "es": "Smart TV tipo cine en la sala, Wi-Fi y conexión por cable.",
+     "en": "Cinema-style smart TV, Wi-Fi and wired internet."
+    },
+    {
+     "pt": "Cozinha equipada, máquina de lavar, ferro e secador de cabelo.",
+     "es": "Cocina equipada, lavarropas, plancha y secador de pelo.",
+     "en": "Equipped kitchen, washing machine, iron and hair dryer."
+    }
+   ]
+  },
+  {
+   "id": "condominio",
+   "tab": "casa",
+   "i": "home",
+   "t": {
+    "pt": "Condomínio Aretê",
+    "es": "Condominio Aretê",
+    "en": "Aretê community"
+   },
+   "b": [
+    {
+     "pt": "Duas piscinas (adulta e infantil) com salva-vidas, sauna, playground e quadra de basquete.",
+     "es": "Dos piscinas (adultos e infantil) con guardavidas, sauna, plaza y cancha de básquet.",
+     "en": "Two pools (adult and kids) with lifeguard, sauna, playground and basketball court."
+    },
+    {
+     "pt": "Aretê Beach Club com day use pago, direto no clube.",
+     "es": "Aretê Beach Club con day use pago, directo en el club.",
+     "en": "Aretê Beach Club with paid day use, at the club."
+    },
+    {
+     "pt": "Crianças de até 10 anos usam a piscina, o espaço kids e o parquinho da sede esportiva quando a família consome no restaurante.",
+     "es": "Niños de hasta 10 años usan la piscina, el espacio kids y la plaza de la sede deportiva si la familia consume en el restaurante.",
+     "en": "Kids up to 10 can use the sports club pool, kids area and playground when the family dines at the restaurant."
+    }
+   ]
+  },
+  {
+   "id": "lixo",
+   "tab": "casa",
+   "i": "trash",
+   "t": {
+    "pt": "Lixo",
+    "es": "Basura",
+    "en": "Trash"
+   },
+   "b": [
+    {
+     "pt": "Local de descarte:",
+     "es": "Lugar de descarte:",
+     "en": "Where to put it:",
+     "blank": true
+    }
+   ]
+  }
+ ],
+ "perto": [
+  {
+   "cat": {
+    "pt": "Praias",
+    "es": "Playas",
+    "en": "Beaches"
+   },
+   "i": "wave",
+   "items": [
+    [
+     "Praia de Geribá",
+     "7,5 km"
+    ],
+    [
+     "Praia da Tartaruga",
+     "10 km"
+    ],
+    [
+     "Praia da Ferradura",
+     "10 km"
+    ],
+    [
+     "Praia dos Ossos",
+     "11,7 km"
+    ],
+    [
+     "Praia Brava",
+     "12,1 km"
+    ],
+    [
+     "Praia Azeda",
+     "12,2 km"
+    ],
+    [
+     "Praia de João Fernandes",
+     "12,3 km"
+    ]
+   ]
+  },
+  {
+   "cat": {
+    "pt": "Passeios",
+    "es": "Paseos",
+    "en": "Sightseeing"
+   },
+   "i": "pin",
+   "items": [
+    [
+     "Porto da Barra",
+     "6,9 km"
+    ],
+    [
+     "Rua das Pedras",
+     "11 km"
+    ],
+    [
+     "Aretê Beach Club",
+     ""
+    ]
+   ]
+  },
+  {
+   "cat": {
+    "pt": "Serviços",
+    "es": "Servicios",
+    "en": "Services"
+   },
+   "i": "bag",
+   "items": [
+    [
+     {
+      "pt": "Mercado",
+      "es": "Supermercado",
+      "en": "Grocery store"
+     },
+     "",
+     {
+      "pt": "supermercado",
+      "es": "supermercado",
+      "en": "supermarket"
+     }
+    ],
+    [
+     {
+      "pt": "Farmácia",
+      "es": "Farmacia",
+      "en": "Pharmacy"
+     },
+     "",
+     {
+      "pt": "farmácia",
+      "es": "farmácia",
+      "en": "farmácia"
+     }
+    ],
+    [
+     {
+      "pt": "Restaurantes",
+      "es": "Restaurantes",
+      "en": "Restaurants"
+     },
+     "",
+     {
+      "pt": "restaurantes",
+      "es": "restaurantes",
+      "en": "restaurantes"
+     }
+    ]
+   ]
+  }
+ ]
+}

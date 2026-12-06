@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guia do Hóspede</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor e prático, um anfitrião local falando com o hóspede pelo celular.
+   IDEA: o cartão de boas-vindas deixado na mesa da casa de praia, que vira um app de bolso.
+   PICTURE: foto da própria casa, piscina e quintal sob os coqueiros.
+   COLOUR and TYPE: mar profundo #08465a, areia clara, sol #ffc93c; Outfit nos títulos, Figtree no texto.
+   LAYOUT: abas no topo; início com cena + Wi-Fi + horários, grade de temas, por perto e contato. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0b1d24);--card:light-dark(#ffffff,#12303a);--ink:light-dark(#10262e,#e9f1f2);--soft:light-dark(#55707a,#9db7be);--sea:light-dark(#08465a,#5fc0d3);--seaBg:light-dark(#08465a,#0f4253);--sun:#ffc93c;--line:light-dark(#e3ddd0,#21424d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--seaBg);color:#fff}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;padding:0 10px;min-height:40px;font-size:13px;font-weight:600;cursor:pointer;color:var(--soft)}
+.lang button[aria-pressed=true]{background:var(--sun);color:#10262e}
+</style>
+<header class="top"><div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Seções"></nav>
+  <div class="lang" id="lang" role="group" aria-label="Idioma"></div>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding-block:18px}
+.scene{position:relative;border-radius:22px;overflow:hidden;min-height:360px;background:#ffb36b}
+.scene .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.scene .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,30,40,.75),rgba(4,30,40,0) 55%)}
+.scene .cap{position:absolute;left:22px;right:22px;bottom:20px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.scene h1{font-size:clamp(32px,5vw,48px)}
+.scene p{margin:.35em 0 0;font-size:17px}
+.side{display:grid;gap:12px;align-content:start}
+.wifi{background:var(--seaBg);color:#fff;border-radius:18px;padding:18px}
+.wifi .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.wifi small{display:block;opacity:.75;font-size:13px}
+.wifi b{font-size:18px;word-break:break-all}
+.ic{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;width:44px;height:44px;cursor:pointer;flex:none}
+.copy{width:100%;margin-top:12px;border:0;border-radius:12px;min-height:48px;background:var(--sun);color:#10262e;font-weight:700;cursor:pointer}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.time{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.time small{color:var(--soft);font-size:13px}
+.time b{display:block;font:700 34px/1 Outfit,sans-serif;color:var(--sea);margin:4px 0}
+.blank{display:inline-block;padding:1px 8px;border-radius:6px;background:light-dark(#fff3cd,#4a3d12);color:light-dark(#6b4e00,#ffe08a);font-size:14px;font-weight:600;text-shadow:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.scene{min-height:300px}}
+</style>
+<main>
+<section class="view on" id="v-inicio" aria-labelledby="h-casa">
+<div class="wrap">
+  <div class="hero">
+    <div class="scene" role="img" aria-label="Foto da casa com piscina e quintal">
+      <img id="foto" alt="" class="photo">
+      <div class="shade"></div>
+      <div class="cap">
+        <h1 id="h-casa" data-k="nome"></h1>
+        <p data-k="lema"></p>
+      </div>
+    </div>
+    <div class="side">
+      <div class="wifi" aria-labelledby="h-wifi">
+        <h2 id="h-wifi" style="font-size:17px" data-t="wifi"></h2>
+        <div class="row"><div><small data-t="rede"></small><b id="wRede"></b></div></div>
+        <div class="row"><div><small data-t="senha"></small><b id="wSenha"></b></div>
+          <button class="ic" id="eye" aria-label="Mostrar senha"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <button class="copy" id="copyW"></button>
+      </div>
+      <div class="times">
+        <div class="time"><small data-t="checkin"></small><b id="tIn"></b><small data-k="inNota"></small></div>
+        <div class="time"><small data-t="checkout"></small><b id="tOut"></b><small data-k="outNota"></small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:52px}
+.search input{border:0;background:none;outline:none;flex:1;font-size:16px;min-height:50px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;cursor:pointer;font-size:14px;font-weight:600;min-height:92px;justify-content:center}
+.tile svg{color:var(--sea)}
+.tile:hover{border-color:var(--sea)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.empty{color:var(--soft);padding:14px 2px}
+</style>
+<div class="wrap" style="padding-bottom:8px">
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" autocomplete="off"></label>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="noHit" hidden></p>
+</div>
+</section>
+
+<style>
+.page{padding-block:22px 10px}
+.page h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px;scroll-margin-top:80px}
+.topic h3{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.topic h3 svg{color:var(--sea);flex:none}
+.topic ul{margin:0;padding-left:20px}.topic li{margin:5px 0}
+.topic p{margin:6px 0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.flash{animation:flash 1.2s ease}@keyframes flash{0%{box-shadow:0 0 0 4px var(--sun)}100%{box-shadow:0 0 0 0 transparent}}
+</style>
+<section class="view" id="v-estadia"><div class="wrap page"><h2 data-t="estadia"></h2><div id="p-estadia"></div></div></section>
+<section class="view" id="v-casa"><div class="wrap page"><h2 data-t="casa"></h2><div class="cols" id="p-casa"></div></div></section>
+
+<style>
+.near{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.place{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.place .dot{width:44px;height:44px;border-radius:12px;background:light-dark(#e3f1f3,#173f4a);color:var(--sea);display:grid;place-items:center;flex:none}
+.place b{display:block}
+.place small{color:var(--soft)}
+.dist{white-space:nowrap;font-weight:700;color:var(--sea)}
+.map{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;color:var(--sea);min-height:36px}
+.cat{font-size:20px;margin:18px 0 10px}
+@media(max-width:760px){.near{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-perto"><div class="wrap page"><h2 data-t="perto"></h2><div id="p-perto"></div></div></section>
+
+<style>
+.contact{background:var(--seaBg);color:#fff;border-radius:18px;padding:20px;display:grid;gap:10px}
+.contact a.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--sun);color:#10262e;text-decoration:none;font-weight:700;border-radius:12px;min-height:50px}
+.sos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sos div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.sos b{display:block;font:700 28px/1.1 Outfit,sans-serif;color:#c4553a}
+.sos small{color:var(--soft);font-size:13px}
+</style>
+<section class="view" id="v-ajuda"><div class="wrap page"><h2 data-t="ajuda"></h2><div id="p-ajuda"></div></div></section>
+</main>
+
+<style>
+footer{padding:28px 0 36px;color:var(--soft);font-size:14px;text-align:center}
+.note{max-width:720px;margin:0 auto 10px;background:light-dark(#fff3cd,#3a3214);color:light-dark(#6b4e00,#ffe08a);border-radius:12px;padding:10px 14px;font-size:14px}
+</style>
+<footer><div class="wrap"><p class="note" id="draftNote"></p><p data-t="rodape"></p></div></footer>
+
+<script>
+{
+let CASA={},TOP=[],NEAR=[];
+const T=(o)=>o?(o[L]||o.pt):"";
+const BL={pt:"a preencher",es:"a completar",en:"to be filled in"};
+/* ===== TEXTOS DA INTERFACE ===== */
+const UI={
+ pt:{inicio:"Início",estadia:"Estadia",casa:"A casa",perto:"Por perto",ajuda:"Ajuda",wifi:"Wi-Fi",rede:"Rede",senha:"Senha",copiar:"Copiar senha",copiado:"Senha copiada",checkin:"Check-in",checkout:"Checkout",busca:"O que você procura? Ex.: piscina, lixo, Alexa",nada:"Nada encontrado. Fale com a gente pelo WhatsApp.",mapa:"Ver no mapa",perto2:"Perto da casa",fale:"Precisa de algo?",whats:"Falar no WhatsApp",sos:"Emergência",samu:"SAMU",bomb:"Bombeiros",pol:"Polícia",rodape:"Guia do hóspede · Aluga Casa Búzios",rascunho:"Versão de demonstração: campos em amarelo ainda precisam ser preenchidos.",dica:"Distância de carro a partir da casa"},
+ es:{inicio:"Inicio",estadia:"Estadía",casa:"La casa",perto:"Cerca",ajuda:"Ayuda",wifi:"Wi-Fi",rede:"Red",senha:"Contraseña",copiar:"Copiar contraseña",copiado:"Contraseña copiada",checkin:"Check-in",checkout:"Check-out",busca:"¿Qué buscas? Ej.: piscina, basura, Alexa",nada:"Nada encontrado. Escríbenos por WhatsApp.",mapa:"Ver en el mapa",perto2:"Cerca de la casa",fale:"¿Necesitas algo?",whats:"Hablar por WhatsApp",sos:"Emergencia",samu:"Ambulancia",bomb:"Bomberos",pol:"Policía",rodape:"Guía del huésped · Aluga Casa Búzios",rascunho:"Versión de demostración: los campos en amarillo aún deben completarse.",dica:"Distancia en auto desde la casa"},
+ en:{inicio:"Home",estadia:"Your stay",casa:"The house",perto:"Nearby",ajuda:"Help",wifi:"Wi-Fi",rede:"Network",senha:"Password",copiar:"Copy password",copiado:"Password copied",checkin:"Check-in",checkout:"Check-out",busca:"What are you looking for? e.g. pool, trash, Alexa",nada:"Nothing found. Message us on WhatsApp.",mapa:"See on map",perto2:"Near the house",fale:"Need anything?",whats:"Chat on WhatsApp",sos:"Emergency",samu:"Ambulance",bomb:"Fire dept.",pol:"Police",rodape:"Guest guide · Aluga Casa Búzios",rascunho:"Demo version: fields in yellow still need to be filled in.",dica:"Driving distance from the house"}
+};
+const ICON={key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2"/>',door:'<path d="M5 21V4h10v17M15 12h.01M3 21h18M15 4l4 2v15"/>',car:'<path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',pool:'<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/>',fire:'<path d="M12 3s5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-4s0 3 2 3c0-4 1-6 1-9z"/>',plug:'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',home:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',bed:'<path d="M3 18V7M3 13h18v5M21 18v-3a3 3 0 0 0-3-3H10v1"/><circle cx="7" cy="10" r="1.6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',wave:'<path d="M2 12c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/>',pin:'<path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',bag:'<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>',msg:'<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/>'};
+const ic=(n,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const blank=()=>`<span class="blank">${BL[L]}</span>`;
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+" Búzios RJ");
+const TABS=["inicio","estadia","casa","perto","ajuda"];
+let L="pt";try{L=localStorage.getItem("guia-lang")||(navigator.language||"pt").slice(0,2)}catch(e){}
+if(!UI[L])L="pt";
+let showPass=false;
+const $=id=>document.getElementById(id);
+
+function render(){
+  const u=UI[L];document.documentElement.lang=L==="pt"?"pt-BR":L;
+  $("tabs").innerHTML=TABS.map(t=>`<a href="#${t}" data-tab="${t}">${u[t]}</a>`).join("");
+  $("lang").innerHTML=["pt","es","en"].map(l=>`<button data-l="${l}" aria-pressed="${l===L}">${l.toUpperCase()}</button>`).join("");
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=u[e.dataset.t]);
+  document.querySelectorAll("[data-k]").forEach(e=>e.textContent=T(CASA[e.dataset.k]));
+  $("wRede").innerHTML=CASA.wifiRede?esc(CASA.wifiRede):blank();
+  $("wSenha").innerHTML=CASA.wifiSenha?(showPass?esc(CASA.wifiSenha):"••••••••"):blank();
+  $("eye").hidden=!CASA.wifiSenha;
+  $("copyW").textContent=u.copiar;$("copyW").disabled=!CASA.wifiSenha;
+  $("tIn").textContent=CASA.checkin.replace(":00","h");$("tOut").textContent=CASA.checkout.replace(":00","h");
+  $("q").placeholder=u.busca;
+  $("draftNote").textContent=u.rascunho;$("draftNote").hidden=!!(CASA.wifiRede&&CASA.wifiSenha&&CASA.whatsapp);
+  drawGrid();
+  const tp=t=>`<article class="topic" id="t-${t.id}"><h3>${ic(t.i)}${esc(T(t.t))}</h3><ul>${t.b.map(x=>x.addr?`<li><b>${esc(CASA.endereco)}</b><br><a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CASA.endereco)}" target="_blank" rel="noopener">${ic("pin",16)}${UI[L].mapa}</a></li>`:`<li>${esc(T(x))}${x.blank?" "+blank():""}</li>`).join("")}</ul></article>`;
+  $("p-estadia").innerHTML=TOP.filter(t=>t.tab==="estadia").map(tp).join("");
+  $("p-casa").innerHTML=TOP.filter(t=>t.tab==="casa").map(tp).join("");
+  $("p-perto").innerHTML=`<p style="color:var(--soft);margin-top:-6px">${u.dica}</p>`+NEAR.map(g=>`<h3 class="cat">${esc(T(g.cat))}</h3><div class="near">${g.items.map(([n,d,q])=>{const nm=typeof n==="string"?n:T(n);const qq=q?T(q):nm;return `<div class="place"><span class="dot">${ic(g.i,22)}</span><div style="flex:1"><b>${esc(nm)}</b>${d?`<span class="dist">${d}</span>`:""}<br><a class="map" href="${maps(qq)}" target="_blank" rel="noopener">${ic("pin",16)}${u.mapa}</a></div></div>`}).join("")}</div>`).join("");
+  const w=CASA.whatsapp;
+  $("p-ajuda").innerHTML=`<div class="contact"><h3 style="font-size:22px">${u.fale}</h3><div>${esc(CASA.equipe)}<br><small style="opacity:.8">${esc(T(CASA.horarioAtendimento))}</small></div>
+   ${w?`<a class="btn" href="https://wa.me/${w.replace(/\D/g,"")}" target="_blank" rel="noopener">${ic("msg",20)}${u.whats}</a><small>${esc(w)}</small>`:`<div>WhatsApp: ${blank()}</div>`}</div>
+   <h3 class="cat">${u.sos}</h3><div class="sos"><div><b>192</b><small>${u.samu}</small></div><div><b>193</b><small>${u.bomb}</small></div><div><b>190</b><small>${u.pol}</small></div></div>`;
+  route();
+}
+function drawGrid(){
+  const q=$("q").value.trim().toLowerCase();
+  const hits=TOP.filter(t=>!q||(T(t.t)+" "+t.b.map(x=>x.addr?CASA.endereco:T(x)).join(" ")).toLowerCase().includes(q));
+  $("grid").innerHTML=hits.map(t=>`<button class="tile" data-go="${t.tab}" data-id="${t.id}">${ic(t.i,26)}${esc(T(t.t))}</button>`).join("");
+  $("noHit").textContent=UI[L].nada;$("noHit").hidden=hits.length>0;
+}
+function route(){
+  const h=(location.hash||"#inicio").slice(1);const v=TABS.includes(h)?h:"inicio";
+  TABS.forEach(t=>$("v-"+t).classList.toggle("on",t===v));
+  document.querySelectorAll("#tabs a").forEach(a=>{if(a.dataset.tab===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+document.addEventListener("click",e=>{
+  const lb=e.target.closest("[data-l]");if(lb){L=lb.dataset.l;try{localStorage.setItem("guia-lang",L)}catch(_){}render();return}
+  const tl=e.target.closest(".tile");if(tl){location.hash=tl.dataset.go;setTimeout(()=>{const el=$("t-"+tl.dataset.id);if(el){el.scrollIntoView({behavior:"smooth"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}},60);return}
+});
+$("eye").addEventListener("click",()=>{showPass=!showPass;render()});
+$("copyW").addEventListener("click",async()=>{const b=$("copyW");try{await navigator.clipboard.writeText(CASA.wifiSenha);b.textContent=UI[L].copiado}catch(_){showPass=true;render();$("copyW").textContent=UI[L].senha+": "+CASA.wifiSenha}});
+$("q").addEventListener("input",drawGrid);
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+function codigo(){const q=new URLSearchParams(location.search).get("c");if(q)return q;const p=location.pathname.split("/").filter(Boolean);const k=p[p.length-1]||"";return k.endsWith(".html")?"":k}
+const cod=codigo().replace(/[^a-z0-9-]/gi,"");
+fetch("/hospedar/dados/"+cod+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  CASA=d.casa;TOP=d.temas;NEAR=d.perto;$("foto").src="/hospedar/fotos/"+cod+".jpg";document.title=T(CASA.nome)+" · Guia do hóspede";render();
+}).catch(()=>{document.querySelector("main").innerHTML='<div class="wrap page"><h2>Guia não encontrado</h2><p>Use o link enviado na sua reserva ou fale com a Aluga Casa Búzios.</p></div>'});
+}
+</script>
+</body>
+</html>

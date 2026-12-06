@@ -1,0 +1,9 @@
+Guia do hóspede · Aluga Casa Búzios
+
+guia.html            modelo único (não precisa editar para cada casa)
+dados/<codigo>.json  dados de uma casa (Wi-Fi, horários, regras, temas, lugares)
+fotos/<codigo>.jpg   foto de capa da casa (JPG, até ~400 KB)
+
+Nova casa: copie dados/nosso-canto.json para dados/<codigo-novo>.json,
+troque os dados e coloque a foto em fotos/<codigo-novo>.jpg.
+O <codigo> deve ser difícil de adivinhar (ex.: nosso-canto-7k3f).

@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# material de impressão gerado localmente (QR codes do guia do hóspede)
+/impressao/

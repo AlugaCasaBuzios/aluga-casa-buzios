@@ -71,6 +71,15 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async rewrites() {
+    return [
+      {
+        source: "/hospedar/:codigo",
+        destination: "/hospedar/guia.html",
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

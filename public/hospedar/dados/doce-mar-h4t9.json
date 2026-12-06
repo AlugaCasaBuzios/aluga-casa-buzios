@@ -10,8 +10,8 @@
    "es": "Piscina privada, quincho con horno de pizza y jardín, a 1,4 km de la Playa de Tucuns.",
    "en": "Private pool, outdoor kitchen with pizza oven and garden, 1.4 km from Tucuns Beach."
   },
-  "wifiRede": null,
-  "wifiSenha": null,
+  "wifiRede": "Doce mar",
+  "wifiSenha": "docemar0108",
   "checkin": "14:00",
   "checkout": "11:00",
   "inNota": {
@@ -314,9 +314,9 @@
    },
    "b": [
     {
-     "pt": "Wi-Fi de 300 MB e TV na sala.",
-     "es": "Wi-Fi de 300 MB y TV en la sala.",
-     "en": "300 MB Wi-Fi and a TV in the living room."
+     "pt": "Wi-Fi de 300 MB e TV na sala. Há uma segunda rede: Casa doce mar, senha docemar1007. Use a que tiver sinal melhor no seu cômodo.",
+     "es": "Wi-Fi de 300 MB y TV en la sala. Hay una segunda red: Casa doce mar, contraseña docemar1007. Usa la que tenga mejor señal en tu ambiente.",
+     "en": "300 MB Wi-Fi and a TV in the living room. There is a second network: Casa doce mar, password docemar1007. Use whichever has the best signal where you are."
     },
     {
      "pt": "Ar-condicionado nas duas suítes e ventiladores portáteis.",

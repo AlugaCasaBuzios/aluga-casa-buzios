@@ -1,0 +1,490 @@
+{
+ "casa": {
+  "nome": {
+   "pt": "Casa Doce Mar",
+   "es": "Casa Doce Mar",
+   "en": "Doce Mar House"
+  },
+  "lema": {
+   "pt": "Piscina privativa, área gourmet com forno de pizza e jardim, a 1,4 km da Praia de Tucuns.",
+   "es": "Piscina privada, quincho con horno de pizza y jardín, a 1,4 km de la Playa de Tucuns.",
+   "en": "Private pool, outdoor kitchen with pizza oven and garden, 1.4 km from Tucuns Beach."
+  },
+  "wifiRede": null,
+  "wifiSenha": null,
+  "checkin": "14:00",
+  "checkout": "11:00",
+  "inNota": {
+   "pt": "recepção pessoal",
+   "es": "recepción personal",
+   "en": "in-person welcome"
+  },
+  "outNota": {
+   "pt": "até as 11h",
+   "es": "hasta las 11h",
+   "en": "by 11 am"
+  },
+  "whatsapp": "+55 24 99828-8846",
+  "equipe": "Aluga Casa Búzios",
+  "horarioAtendimento": {
+   "pt": "Respondemos em até 1 hora pelo chat do Airbnb ou WhatsApp",
+   "es": "Respondemos en hasta 1 hora por el chat de Airbnb o WhatsApp",
+   "en": "We reply within 1 hour via Airbnb chat or WhatsApp"
+  },
+  "referencia": "Búzios, RJ",
+  "endereco": "Rua Custódio Alves, 115A · Capão · Armação dos Búzios, RJ · CEP 28954-530"
+ },
+ "temas": [
+  {
+   "id": "chegada",
+   "tab": "estadia",
+   "i": "key",
+   "t": {
+    "pt": "Chegada",
+    "es": "Llegada",
+    "en": "Arrival"
+   },
+   "b": [
+    {
+     "pt": "Check-in a partir das 14h.",
+     "es": "Check-in desde las 14h.",
+     "en": "Check-in from 2 pm."
+    },
+    {
+     "pt": "Nossa equipe recebe você na casa. Avise pelo chat o horário previsto de chegada.",
+     "es": "Nuestro equipo te recibe en la casa. Avisa por el chat tu horario estimado de llegada.",
+     "en": "Our team will welcome you at the house. Let us know your arrival time in the chat."
+    },
+    {
+     "pt": "Se chegar antes, você pode deixar as malas na casa.",
+     "es": "Si llegas antes, puedes dejar las maletas en la casa.",
+     "en": "If you arrive early, you can drop off your bags."
+    }
+   ]
+  },
+  {
+   "id": "comochegar",
+   "tab": "estadia",
+   "i": "pin",
+   "t": {
+    "pt": "Como chegar",
+    "es": "Cómo llegar",
+    "en": "Getting here"
+   },
+   "b": [
+    {
+     "addr": true
+    },
+    {
+     "pt": "Fica no bairro Capão, com comércio e serviços por perto.",
+     "es": "Está en el barrio Capão, con comercios y servicios cerca.",
+     "en": "It's in the Capão neighborhood, with shops and services nearby."
+    }
+   ]
+  },
+  {
+   "id": "saida",
+   "tab": "estadia",
+   "i": "door",
+   "t": {
+    "pt": "Saída",
+    "es": "Salida",
+    "en": "Check-out"
+   },
+   "b": [
+    {
+     "pt": "Checkout até as 11h.",
+     "es": "Check-out hasta las 11h.",
+     "en": "Check-out by 11 am."
+    },
+    {
+     "pt": "Deixe a louça lavada e o lixo no local indicado.",
+     "es": "Deja la vajilla lavada y la basura en el lugar indicado.",
+     "en": "Leave dishes washed and trash in the indicated place."
+    },
+    {
+     "pt": "Desligue o ar-condicionado, as luzes e a TV.",
+     "es": "Apaga el aire, las luces y la TV.",
+     "en": "Turn off the AC, lights and TV."
+    },
+    {
+     "pt": "Tranque todas as portas ao sair.",
+     "es": "Cierra con llave todas las puertas al salir.",
+     "en": "Lock all doors when you leave."
+    },
+    {
+     "pt": "Entrega das chaves:",
+     "es": "Entrega de las llaves:",
+     "en": "Key return:",
+     "blank": true
+    }
+   ]
+  },
+  {
+   "id": "estacionamento",
+   "tab": "estadia",
+   "i": "car",
+   "t": {
+    "pt": "Estacionamento",
+    "es": "Estacionamiento",
+    "en": "Parking"
+   },
+   "b": [
+    {
+     "pt": "Estacionamento gratuito dentro da casa e também na rua.",
+     "es": "Estacionamiento gratis dentro de la casa y también en la calle.",
+     "en": "Free parking on site and on the street."
+    },
+    {
+     "pt": "As praias ficam a partir de 1,4 km: o ideal é circular de carro.",
+     "es": "Las playas están a partir de 1,4 km: lo ideal es moverse en auto.",
+     "en": "Beaches start at 1.4 km: a car is the best way around."
+    }
+   ]
+  },
+  {
+   "id": "dicas",
+   "tab": "estadia",
+   "i": "info",
+   "t": {
+    "pt": "Bom saber",
+    "es": "Bueno saber",
+    "en": "Good to know"
+   },
+   "b": [
+    {
+     "pt": "A rede de esgoto de Búzios é sensível: não jogue papel higiênico, lenço umedecido nem fio dental no vaso.",
+     "es": "La red cloacal de Búzios es sensible: no tires papel, toallitas ni hilo dental al inodoro.",
+     "en": "Búzios' sewage is sensitive: don't flush paper, wipes or dental floss."
+    },
+    {
+     "pt": "Há câmeras de segurança apenas na área externa da casa.",
+     "es": "Hay cámaras de seguridad solo en el exterior de la casa.",
+     "en": "There are security cameras outdoors only."
+    },
+    {
+     "pt": "A casa não tem máquina de lavar; há lavanderia no bairro.",
+     "es": "La casa no tiene lavarropas; hay lavandería en el barrio.",
+     "en": "There's no washing machine; there's a laundromat nearby."
+    }
+   ]
+  },
+  {
+   "id": "regras",
+   "tab": "estadia",
+   "i": "list",
+   "t": {
+    "pt": "Regras da casa",
+    "es": "Reglas de la casa",
+    "en": "House rules"
+   },
+   "b": [
+    {
+     "pt": "Máximo de 10 hóspedes. Sem festas e eventos.",
+     "es": "Máximo 10 huéspedes. Sin fiestas ni eventos.",
+     "en": "Up to 10 guests. No parties or events."
+    },
+    {
+     "pt": "Silêncio das 22h às 9h.",
+     "es": "Silencio de 22h a 9h.",
+     "en": "Quiet hours 10 pm to 9 am."
+    },
+    {
+     "pt": "Fumar só na área externa, nunca dentro de casa.",
+     "es": "Fumar solo afuera, nunca dentro de la casa.",
+     "en": "Smoking outdoors only, never inside."
+    },
+    {
+     "pt": "1 pet por reserva. Por favor, não coloque o pet na piscina.",
+     "es": "1 mascota por reserva. Por favor, no la metas en la piscina.",
+     "en": "1 pet per stay. Please keep pets out of the pool."
+    },
+    {
+     "pt": "Cuidado com a louça. Aproveitem a estadia!",
+     "es": "Cuidado con la vajilla. ¡Disfruten la estadía!",
+     "en": "Please be careful with the dishes. Enjoy your stay!"
+    }
+   ]
+  },
+  {
+   "id": "quartos",
+   "tab": "casa",
+   "i": "bed",
+   "t": {
+    "pt": "Quartos",
+    "es": "Habitaciones",
+    "en": "Bedrooms"
+   },
+   "b": [
+    {
+     "pt": "Suíte 1 e suíte 2: cama queen e cama de solteiro, com ar-condicionado.",
+     "es": "Suite 1 y suite 2: cama queen y cama individual, con aire acondicionado.",
+     "en": "Suites 1 and 2: a queen and a single bed, with AC."
+    },
+    {
+     "pt": "Quarto 3: beliche. Há mais 2 colchões extras.",
+     "es": "Habitación 3: cucheta. Hay 2 colchones extra.",
+     "en": "Bedroom 3: bunk bed. There are 2 extra mattresses."
+    },
+    {
+     "pt": "4 banheiros: dois nas suítes, um social e um na área externa.",
+     "es": "4 baños: dos en las suites, uno social y uno exterior.",
+     "en": "4 bathrooms: two en-suite, one shared and one outdoors."
+    },
+    {
+     "pt": "Roupa de cama inclusa. Cortinas blackout e cabides nos quartos.",
+     "es": "Ropa de cama incluida. Cortinas blackout y perchas.",
+     "en": "Bed linen included. Blackout curtains and hangers."
+    },
+    {
+     "pt": "Toalhas de banho:",
+     "es": "Toallas:",
+     "en": "Bath towels:",
+     "blank": true
+    }
+   ]
+  },
+  {
+   "id": "piscina",
+   "tab": "casa",
+   "i": "pool",
+   "t": {
+    "pt": "Piscina",
+    "es": "Piscina",
+    "en": "Pool"
+   },
+   "b": [
+    {
+     "pt": "Piscina privativa com iluminação noturna, espreguiçadeiras e guarda-sol.",
+     "es": "Piscina privada con luz nocturna, reposeras y sombrilla.",
+     "en": "Private pool with night lighting, loungers and umbrella."
+    },
+    {
+     "pt": "A piscina não tem grade: crianças sempre acompanhadas de um adulto.",
+     "es": "La piscina no tiene cerco: niños siempre con un adulto.",
+     "en": "The pool has no fence: children must always be supervised."
+    },
+    {
+     "pt": "Não entre com bronzeador ou creme de cabelo, e não coma dentro da piscina.",
+     "es": "No entres con bronceador ni crema de pelo, y no comas dentro de la piscina.",
+     "en": "No tanning oil or hair products, and no eating in the pool."
+    },
+    {
+     "pt": "Use a ducha externa antes de entrar.",
+     "es": "Usa la ducha exterior antes de entrar.",
+     "en": "Use the outdoor shower before swimming."
+    }
+   ]
+  },
+  {
+   "id": "churrasco",
+   "tab": "casa",
+   "i": "fire",
+   "t": {
+    "pt": "Área gourmet",
+    "es": "Quincho",
+    "en": "Outdoor kitchen"
+   },
+   "b": [
+    {
+     "pt": "Churrasqueira de alvenaria, forno a lenha de pizza, mesa com bancos e geladeira.",
+     "es": "Parrilla de ladrillo, horno a leña para pizza, mesa con bancos y heladera.",
+     "en": "Brick barbecue, wood-fired pizza oven, table with benches and fridge."
+    },
+    {
+     "pt": "Utensílios de churrasco disponíveis. Fogueira com bancos no jardim e rede no pergolado.",
+     "es": "Utensilios de parrilla disponibles. Fogón con bancos en el jardín y hamaca en la pérgola.",
+     "en": "Barbecue tools provided. Fire pit with benches in the garden and a hammock under the pergola."
+    },
+    {
+     "pt": "Apague bem o fogo da churrasqueira, do forno e da fogueira ao terminar.",
+     "es": "Apaga bien el fuego de la parrilla, el horno y el fogón al terminar.",
+     "en": "Fully put out the barbecue, oven and fire pit when done."
+    }
+   ]
+  },
+  {
+   "id": "equip",
+   "tab": "casa",
+   "i": "plug",
+   "t": {
+    "pt": "Equipamentos",
+    "es": "Equipamiento",
+    "en": "Appliances"
+   },
+   "b": [
+    {
+     "pt": "Wi-Fi de 300 MB e TV na sala.",
+     "es": "Wi-Fi de 300 MB y TV en la sala.",
+     "en": "300 MB Wi-Fi and a TV in the living room."
+    },
+    {
+     "pt": "Ar-condicionado nas duas suítes e ventiladores portáteis.",
+     "es": "Aire acondicionado en las dos suites y ventiladores portátiles.",
+     "en": "AC in both suites and portable fans."
+    },
+    {
+     "pt": "Cozinha com fogão, forno, micro-ondas, geladeira com freezer, cafeteira, torradeira e liquidificador.",
+     "es": "Cocina con anafe, horno, microondas, heladera con freezer, cafetera, tostadora y licuadora.",
+     "en": "Kitchen with stove, oven, microwave, fridge-freezer, coffee maker, toaster and blender."
+    },
+    {
+     "pt": "Ferro de passar e varal.",
+     "es": "Plancha y tendedero.",
+     "en": "Iron and drying rack."
+    }
+   ]
+  },
+  {
+   "id": "lixo",
+   "tab": "casa",
+   "i": "trash",
+   "t": {
+    "pt": "Lixo",
+    "es": "Basura",
+    "en": "Trash"
+   },
+   "b": [
+    {
+     "pt": "Local de descarte:",
+     "es": "Lugar de descarte:",
+     "en": "Where to put it:",
+     "blank": true
+    }
+   ]
+  }
+ ],
+ "perto": [
+  {
+   "cat": {
+    "pt": "Praias",
+    "es": "Playas",
+    "en": "Beaches"
+   },
+   "i": "wave",
+   "items": [
+    [
+     "Praia de Tucuns",
+     "1,4 km"
+    ],
+    [
+     "Geribá (Fishbone)",
+     "2,9 km"
+    ],
+    [
+     "Praia da Tartaruga",
+     "5,3 km"
+    ],
+    [
+     "Geribá (canto esquerdo)",
+     "5,4 km"
+    ],
+    [
+     "Praia da Ferradura",
+     "7,4 km"
+    ],
+    [
+     "Praia Brava",
+     "8,4 km"
+    ],
+    [
+     "Praia de João Fernandes",
+     "9,1 km"
+    ]
+   ]
+  },
+  {
+   "cat": {
+    "pt": "Passeios",
+    "es": "Paseos",
+    "en": "Sightseeing"
+   },
+   "i": "pin",
+   "items": [
+    [
+     "Porto da Barra",
+     "4,1 km"
+    ],
+    [
+     "Rua das Pedras",
+     "7,9 km"
+    ],
+    [
+     {
+      "pt": "Rodoviária de Búzios",
+      "es": "Terminal de Búzios",
+      "en": "Búzios bus station"
+     },
+     "7,2 km",
+     {
+      "pt": "Rodoviária de Búzios",
+      "es": "Rodoviária de Búzios",
+      "en": "Rodoviária de Búzios"
+     }
+    ]
+   ]
+  },
+  {
+   "cat": {
+    "pt": "Serviços",
+    "es": "Servicios",
+    "en": "Services"
+   },
+   "i": "bag",
+   "items": [
+    [
+     {
+      "pt": "Mercado",
+      "es": "Supermercado",
+      "en": "Grocery store"
+     },
+     "",
+     {
+      "pt": "supermercado",
+      "es": "supermercado",
+      "en": "supermarket"
+     }
+    ],
+    [
+     {
+      "pt": "Padaria",
+      "es": "Panadería",
+      "en": "Bakery"
+     },
+     "",
+     {
+      "pt": "padaria",
+      "es": "padaria",
+      "en": "padaria"
+     }
+    ],
+    [
+     {
+      "pt": "Farmácia",
+      "es": "Farmacia",
+      "en": "Pharmacy"
+     },
+     "",
+     {
+      "pt": "farmácia",
+      "es": "farmácia",
+      "en": "farmácia"
+     }
+    ],
+    [
+     {
+      "pt": "Lavanderia",
+      "es": "Lavandería",
+      "en": "Laundromat"
+     },
+     "",
+     {
+      "pt": "lavanderia",
+      "es": "lavanderia",
+      "en": "lavanderia"
+     }
+    ]
+   ]
+  }
+ ]
+}

@@ -43,3 +43,9 @@ next-env.d.ts
 
 # Supabase CLI (vínculo local do projeto)
 supabase/.temp/
+
+# dados reais de exemplo (nunca versionar - repositório é público)
+docs/exemplos/*.csv
+
+# material de impressão gerado localmente (QR codes do guia do hóspede)
+/impressao/

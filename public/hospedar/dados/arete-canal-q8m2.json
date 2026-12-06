@@ -10,8 +10,8 @@
    "es": "Piscina frente al canal, amarre para lancha y atardecer en el Condominio Aretê.",
    "en": "Canal-front pool, private boat slip and sunsets at Aretê."
   },
-  "wifiRede": null,
-  "wifiSenha": null,
+  "wifiRede": "PierGreco",
+  "wifiSenha": "lapostal10",
   "checkin": "16:00",
   "checkout": "11:00",
   "inNota": {
@@ -336,10 +336,9 @@
    },
    "b": [
     {
-     "pt": "Local de descarte:",
-     "es": "Lugar de descarte:",
-     "en": "Where to put it:",
-     "blank": true
+     "pt": "Deixe o lixo bem fechado na lixeira grande em frente à casa.",
+     "es": "Deja la basura bien cerrada en el contenedor grande frente a la casa.",
+     "en": "Leave trash tightly bagged in the large bin in front of the house."
     }
    ]
   }

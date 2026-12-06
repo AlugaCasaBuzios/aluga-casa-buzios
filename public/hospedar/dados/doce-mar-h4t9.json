@@ -113,10 +113,9 @@
      "en": "Lock all doors when you leave."
     },
     {
-     "pt": "Entrega das chaves:",
-     "es": "Entrega de las llaves:",
-     "en": "Key return:",
-     "blank": true
+     "pt": "A entrega das chaves é presencial: avise pelo chat o horário de saída para combinarmos.",
+     "es": "La entrega de llaves es en persona: avisa por el chat tu horario de salida para coordinar.",
+     "en": "Keys are returned in person: let us know your departure time in the chat so we can meet you."
     }
    ]
   },
@@ -237,10 +236,9 @@
      "en": "Bed linen included. Blackout curtains and hangers."
     },
     {
-     "pt": "Toalhas de banho:",
-     "es": "Toallas:",
-     "en": "Bath towels:",
-     "blank": true
+     "pt": "Toalhas de banho inclusas.",
+     "es": "Toallas de baño incluidas.",
+     "en": "Bath towels included."
     }
    ]
   },
@@ -346,10 +344,9 @@
    },
    "b": [
     {
-     "pt": "Local de descarte:",
-     "es": "Lugar de descarte:",
-     "en": "Where to put it:",
-     "blank": true
+     "pt": "Deixe o lixo bem fechado na lixeira da rua, próxima à casa.",
+     "es": "Deja la basura bien cerrada en el contenedor de la calle, cerca de la casa.",
+     "en": "Leave trash tightly bagged in the street bin near the house."
     }
    ]
   }

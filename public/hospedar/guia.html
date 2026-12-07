@@ -222,9 +222,14 @@ $("q").addEventListener("input",drawGrid);
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 function codigo(){const q=new URLSearchParams(location.search).get("c");if(q)return q;const p=location.pathname.split("/").filter(Boolean);const k=p[p.length-1]||"";return k.endsWith(".html")?"":k}
 const cod=codigo().replace(/[^a-z0-9-]/gi,"");
-fetch("/hospedar/dados/"+cod+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  CASA=d.casa;TOP=d.temas;NEAR=d.perto;$("foto").src="/hospedar/fotos/"+cod+".jpg";document.title=T(CASA.nome)+" · Guia do hóspede";render();
-}).catch(()=>{document.querySelector("main").innerHTML='<div class="wrap page"><h2>Guia não encontrado</h2><p>Use o link enviado na sua reserva ou fale com a Aluga Casa Búzios.</p></div>'});
+function naoEncontrado(){document.querySelector("main").innerHTML='<div class="wrap page"><h2>Guia não encontrado</h2><p>Use o link enviado na sua reserva ou fale com a Aluga Casa Búzios.</p></div>'}
+function finalizar(d,foto){CASA=d.casa;TOP=d.temas;NEAR=d.perto;$("foto").src=foto;document.title=T(CASA.nome)+" · Guia do hóspede";render()}
+function reservaEstatica(){return fetch("/hospedar/dados/"+cod+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>finalizar(d,"/hospedar/fotos/"+cod+".jpg")).catch(naoEncontrado)}
+fetch("/api/hospedar/"+cod,{cache:"no-store"}).then(r=>{
+  if(r.status===404){naoEncontrado();return Promise.reject("notfound")}
+  if(!r.ok)return Promise.reject("erro");
+  return r.json();
+}).then(d=>finalizar(d,d.foto_url||("/hospedar/fotos/"+cod+".jpg"))).catch(err=>{if(err!=="notfound")reservaEstatica()});
 }
 </script>
 </body>

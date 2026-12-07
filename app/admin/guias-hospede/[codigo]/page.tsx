@@ -86,12 +86,21 @@ export default async function GuiaPage({
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-10">
       <div className="mx-auto max-w-4xl">
-        <Link
-          href="/admin/guias-hospede"
-          className="mb-6 inline-flex font-semibold text-blue-950 hover:underline"
-        >
-          ← Voltar para os guias
-        </Link>
+        <div className="mb-6 flex flex-wrap gap-4">
+          <Link
+            href="/admin/guias-hospede"
+            className="inline-flex font-semibold text-blue-950 hover:underline"
+          >
+            ← Voltar para os guias
+          </Link>
+
+          <Link
+            href="/admin"
+            className="inline-flex font-semibold text-blue-950 hover:underline"
+          >
+            ← Voltar ao painel
+          </Link>
+        </div>
 
         <section className="rounded-3xl bg-white p-6 shadow-xl sm:p-8">
           <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6">

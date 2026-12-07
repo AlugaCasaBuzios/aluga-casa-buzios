@@ -671,6 +671,19 @@ export default async function AdminPage({
                   Conhecimento e atendimento
                 </span>
               </Link>
+
+              <Link
+                href="/admin/guias-hospede"
+                style={{
+                  color: "#881337",
+                }}
+                className="inline-flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl bg-rose-100 px-5 py-3 text-center font-bold text-rose-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-rose-200"
+              >
+                <span>Guias do hóspede</span>
+                <span className="text-xs font-semibold text-rose-800">
+                  Wi-Fi, regras e QR codes
+                </span>
+              </Link>
             </nav>
 
             <div className="flex justify-end">

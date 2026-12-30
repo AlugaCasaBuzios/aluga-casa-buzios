@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import {
   buildPreview,
   isImportable,
-  type ExistingRevenue,
+  type ExistingEntry,
   type PreviewRow,
 } from "@/lib/airbnbImport/buildPreview";
 import {
@@ -32,7 +32,13 @@ export type PreviewResult =
   | { ok: false; error: string };
 
 export type ImportResult =
-  | { ok: true; imported: number; skipped: number; linksSaved: boolean }
+  | {
+      ok: true;
+      imported: number;
+      cleanings: number;
+      skipped: number;
+      linksSaved: boolean;
+    }
   | { ok: false; error: string };
 
 async function requireAdmin() {
@@ -65,22 +71,23 @@ function getToday(): string {
   }).format(new Date());
 }
 
-async function loadExistingRevenue(
+async function loadExistingEntries(
   adminSupabase: AdminClient
-): Promise<ExistingRevenue[]> {
-  const result: ExistingRevenue[] = [];
+): Promise<ExistingEntry[]> {
+  const result: ExistingEntry[] = [];
 
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await adminSupabase
       .from("property_financial_entries")
-      .select("entry_date, amount, reservation_reference")
-      .eq("entry_type", "revenue")
+      .select(
+        "property_id, entry_type, category, entry_date, amount, reservation_reference"
+      )
       .order("id", { ascending: true })
       .range(from, from + PAGE_SIZE - 1);
 
     if (error) throw error;
 
-    result.push(...((data ?? []) as ExistingRevenue[]));
+    result.push(...((data ?? []) as ExistingEntry[]));
     if ((data ?? []).length < PAGE_SIZE) return result;
   }
 }
@@ -104,7 +111,7 @@ async function analyze(
   if (!parsed.ok) return parsed;
 
   try {
-    const existing = await loadExistingRevenue(adminSupabase);
+    const existing = await loadExistingEntries(adminSupabase);
     return {
       ok: true,
       rows: buildPreview(parsed.rows, existing, getToday()),
@@ -112,7 +119,7 @@ async function analyze(
     };
   } catch (error) {
     // Sem os lançamentos atuais não há como evitar duplicidade.
-    console.error("Erro ao carregar receitas para importação:", error);
+    console.error("Erro ao carregar lançamentos para importação:", error);
     return {
       ok: false,
       error: "Não foi possível conferir os lançamentos existentes. Tente novamente.",
@@ -147,10 +154,12 @@ export async function confirmAirbnbImport(input: {
   csvText: string;
   lines: number[];
   links: Record<string, string>;
+  /** Valor da faxina por linha do arquivo. Zero = não lançar. */
+  cleaning: Record<number, number>;
 }): Promise<ImportResult> {
   const { user, adminSupabase } = await requireAdmin();
 
-  if (!Array.isArray(input?.lines) || !input.links) {
+  if (!Array.isArray(input?.lines) || !input.links || !input.cleaning) {
     return { ok: false, error: "Selecione ao menos uma reserva." };
   }
 
@@ -180,6 +189,8 @@ export async function confirmAirbnbImport(input: {
   const usedLinks = new Map<string, string>();
 
   for (const row of selected) {
+    if (row.status === "cleaning") continue;
+
     const propertyId = input.links[row.listing];
     if (!propertyId || !propertyIds.has(propertyId)) {
       return { ok: false, error: `Escolha o imóvel do anúncio "${row.listing}".` };
@@ -202,17 +213,64 @@ export async function confirmAirbnbImport(input: {
     created_by: user.id,
   });
 
+  const cleaningEntries: Record<string, unknown>[] = [];
+  const cleaningCodes = new Set<string>();
+
+  for (const row of selected) {
+    // Uma faxina por reserva, mesmo que ela seja paga em parcelas.
+    if (row.cleaningExists || cleaningCodes.has(row.code)) continue;
+
+    const value = input.cleaning[row.line] ?? 0;
+
+    if (
+      typeof value !== "number" ||
+      !Number.isFinite(value) ||
+      value < 0 ||
+      value > (row.amount ?? 0)
+    ) {
+      return { ok: false, error: `Revise o valor da faxina da reserva ${row.code}.` };
+    }
+
+    if (value === 0) continue;
+
+    cleaningCodes.add(row.code);
+    cleaningEntries.push({
+      property_id: row.revenueEntry?.propertyId ?? usedLinks.get(row.listing),
+      entry_date: row.revenueEntry?.entryDate ?? row.payoutDate,
+      entry_type: "expense",
+      category: "Faxina",
+      channel: null,
+      description: buildReservationDescription(row).replace(/^Reserva/, "Faxina"),
+      amount: Math.round(value * 100) / 100,
+      deduct_from_owner: false,
+      reservation_reference: row.code,
+      entry_source: "manual",
+      receipt_status: "pending",
+      created_by: user.id,
+    });
+  }
+
+  const revenueEntries = selected
+    .filter((row) => row.status !== "cleaning")
+    .map(toEntry);
+
+  if (revenueEntries.length + cleaningEntries.length === 0) {
+    return { ok: false, error: "Nenhuma reserva ou faxina para lançar." };
+  }
+
   // Um único insert: ou entram todas, ou nenhuma.
   const { error: insertError } = await adminSupabase
     .from("property_financial_entries")
-    .insert(selected.map(toEntry));
+    .insert([...revenueEntries, ...cleaningEntries]);
 
   if (insertError) {
     console.error("Erro ao importar reservas do Airbnb:", insertError);
     return { ok: false, error: "Não foi possível lançar as reservas. Nada foi gravado." };
   }
 
-  const { error: linksError } = await adminSupabase
+  const { error: linksError } = usedLinks.size === 0
+    ? { error: null }
+    : await adminSupabase
     .from("airbnb_listing_links")
     .upsert(
       Array.from(usedLinks, ([listing_name, property_id]) => ({
@@ -231,7 +289,8 @@ export async function confirmAirbnbImport(input: {
 
   return {
     ok: true,
-    imported: selected.length,
+    imported: revenueEntries.length,
+    cleanings: cleaningEntries.length,
     skipped: requested.size - selected.length,
     linksSaved: !linksError,
   };

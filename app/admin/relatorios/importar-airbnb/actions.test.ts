@@ -54,13 +54,15 @@ vi.mock("@/lib/supabaseAdmin", () => ({
   }),
 }));
 
+import { calculateOwnerReportFinancial, type FinancialEntryForReport } from "@/lib/ownerReportFinancial";
+
 import { confirmAirbnbImport, previewAirbnbImport } from "./actions";
 
 const csvText = [
-  "Data,Tipo,Código de confirmação,Data de início,Data de término,Hóspede,Anúncio,Moeda,Valor",
-  "12/20/2020,Reserva,HMT1,12/19/2020,12/22/2020,Maria Teste,Casa A,BRL,1000.00",
+  "Data,Tipo,Código de confirmação,Data de início,Data de término,Hóspede,Anúncio,Moeda,Valor,Taxa de limpeza",
+  "12/20/2020,Reserva,HMT1,12/19/2020,12/22/2020,Maria Teste,Casa A,BRL,1000.00,200.00",
 ].join("\n");
-const input = { csvText, lines: [2], links: { "Casa A": "casa-a" } };
+const input = { csvText, lines: [2], links: { "Casa A": "casa-a" }, cleaning: { 2: 200 } };
 
 describe("ações da importação do Airbnb", () => {
   beforeEach(() => {
@@ -78,7 +80,29 @@ describe("ações da importação do Airbnb", () => {
       reservation_reference: "HMT1",
     });
     expect((await confirmAirbnbImport(input)).ok).toBe(false);
+    expect(state.inserted).toHaveLength(2);
+  });
+
+  it("desconta a faxina antes da comissão", async () => {
+    await confirmAirbnbImport(input);
+    expect(state.inserted[1]).toMatchObject({
+      property_id: "casa-a", entry_type: "expense", category: "Faxina", amount: 200, deduct_from_owner: false,
+    });
+    const report = calculateOwnerReportFinancial(state.inserted as FinancialEntryForReport[], 20);
+    expect(report).toMatchObject({ commissionBase: 800, commissionAmount: 160, amountDueToManager: 160, netOwnerAmount: 640 });
+  });
+
+  it("lança só a faxina que faltou em reserva já importada", async () => {
+    await confirmAirbnbImport({ ...input, cleaning: {} });
     expect(state.inserted).toHaveLength(1);
+    expect(await confirmAirbnbImport({ ...input, links: {} })).toMatchObject({ ok: true, imported: 0, cleanings: 1 });
+    expect(state.inserted[1]).toMatchObject({ category: "Faxina", property_id: "casa-a" });
+    expect((await confirmAirbnbImport(input)).ok).toBe(false);
+  });
+
+  it("recusa faxina inválida", async () => {
+    expect((await confirmAirbnbImport({ ...input, cleaning: { 2: 5000 } })).ok).toBe(false);
+    expect(state.inserted).toHaveLength(0);
   });
 
   it("recusa imóvel inexistente e usuário que não é admin", async () => {

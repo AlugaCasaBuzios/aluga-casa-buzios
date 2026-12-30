@@ -51,14 +51,19 @@ describe("importação do CSV do Airbnb", () => {
   });
 
   it("não duplica por código nem linha repetida", () => {
-    const existing = [{ entry_date: "2026-12-21", amount: "1000.00", reservation_reference: "hmteste001" }];
-    expect(preview([line()], existing)[0].status).toBe("duplicate");
+    const existing = [{ property_id: "casa-a", entry_type: "revenue", category: "Reserva", entry_date: "2026-12-21", amount: "1000.00", reservation_reference: "hmteste001" }];
+    expect(preview([line()], existing)[0]).toMatchObject({
+      status: "cleaning",
+      revenueEntry: { propertyId: "casa-a", entryDate: "2026-12-21" },
+    });
+    const faxina = { property_id: "casa-a", entry_type: "expense", category: "Faxina", entry_date: "2026-12-21", amount: 200, reservation_reference: "HMTESTE001" };
+    expect(preview([line()], [...existing, faxina])[0].status).toBe("duplicate");
     expect(preview([line(), line()]).map((row) => row.status)).toEqual(["new", "duplicate"]);
   });
 
   it("pede conferência quando muda o valor ou parece lançamento manual", () => {
-    expect(preview([line()], [{ entry_date: "2026-12-20", amount: 900, reservation_reference: "HMTESTE001" }])[0].status).toBe("check");
-    expect(preview([line()], [{ entry_date: "2026-12-22", amount: 1000, reservation_reference: "Maria" }])[0].status).toBe("check");
+    expect(preview([line()], [{ property_id: "casa-a", entry_type: "revenue", category: "Reserva", entry_date: "2026-12-20", amount: 900, reservation_reference: "HMTESTE001" }])[0].status).toBe("check");
+    expect(preview([line()], [{ property_id: "casa-a", entry_type: "revenue", category: "Reserva", entry_date: "2026-12-22", amount: 1000, reservation_reference: "Maria" }])[0].status).toBe("check");
   });
 
   it("recusa arquivo que não é do Airbnb", () => {

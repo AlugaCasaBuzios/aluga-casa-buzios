@@ -11,6 +11,7 @@ import {
   type PreviewRow,
   type PreviewStatus,
 } from "@/lib/airbnbImport/buildPreview";
+import { parseAirbnbAmount } from "@/lib/airbnbImport/parseAirbnbCsv";
 
 type Props = {
   properties: { id: string; title: string }[];
@@ -19,6 +20,7 @@ type Props = {
     csvText: string;
     lines: number[];
     links: Record<string, string>;
+    cleaning: Record<number, number>;
   }) => Promise<ImportResult>;
 };
 
@@ -26,6 +28,7 @@ const STATUS: Record<PreviewStatus, { label: string; className: string }> = {
   new: { label: "Nova", className: "bg-emerald-100 text-emerald-900" },
   future: { label: "Prevista", className: "bg-sky-100 text-sky-900" },
   check: { label: "Conferir", className: "bg-amber-100 text-amber-900" },
+  cleaning: { label: "Falta a faxina", className: "bg-amber-100 text-amber-900" },
   duplicate: { label: "Já lançada", className: "bg-slate-200 text-slate-700" },
   blocked: { label: "Não importa", className: "bg-slate-200 text-slate-700" },
 };
@@ -34,6 +37,10 @@ const money = (value: number | null) =>
   value === null
     ? "—"
     : value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+// Aceita 350 / 350,00 / 1.350,00. Vazio vale zero; inválido vale null.
+const parseCleaning = (value: string): number | null =>
+  value.trim() === "" ? 0 : parseAirbnbAmount(value);
 
 const day = (value: string | null) =>
   value ? value.split("-").reverse().join("/") : "—";
@@ -47,6 +54,8 @@ export default function AirbnbCsvImporter({
   const [rows, setRows] = useState<PreviewRow[]>([]);
   const [links, setLinks] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<Set<number>>(new Set());
+  const [cleaning, setCleaning] = useState<Record<number, string>>({});
+  const [cleaningForAll, setCleaningForAll] = useState("");
   const [dateWarning, setDateWarning] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -69,6 +78,14 @@ export default function AirbnbCsvImporter({
         setCsvText(text);
         setRows(result.rows);
         setLinks(result.links);
+        setCleaning(
+          Object.fromEntries(
+            result.rows.map((row) => [
+              row.line,
+              row.cleaningSuggested.toFixed(2).replace(".", ","),
+            ])
+          )
+        );
         setDateWarning(result.dateFormatAssumed);
         setSelected(
           new Set(
@@ -86,11 +103,24 @@ export default function AirbnbCsvImporter({
   const chosen = rows.filter((row) => selected.has(row.line));
   const listings = Array.from(
     new Set(
-      rows.filter((row) => isImportable(row.status)).map((row) => row.listing)
+      rows
+        .filter((row) => isImportable(row.status) && row.status !== "cleaning")
+        .map((row) => row.listing)
     )
   );
-  const missingLink = chosen.some((row) => !links[row.listing]);
-  const total = chosen.reduce((sum, row) => sum + (row.amount ?? 0), 0);
+  const missingLink = chosen.some(
+    (row) => row.status !== "cleaning" && !links[row.listing]
+  );
+  const revenueRows = chosen.filter((row) => row.status !== "cleaning");
+  const invalidCleaning = chosen.some((row) => {
+    const value = parseCleaning(cleaning[row.line] ?? "");
+    return value === null || value < 0 || value > (row.amount ?? 0);
+  });
+  const cleaningTotal = chosen.reduce(
+    (sum, row) => sum + (parseCleaning(cleaning[row.line] ?? "") ?? 0),
+    0
+  );
+  const total = revenueRows.reduce((sum, row) => sum + (row.amount ?? 0), 0);
 
   function toggle(line: number) {
     setSelected((current) => {
@@ -108,6 +138,12 @@ export default function AirbnbCsvImporter({
           csvText,
           lines: chosen.map((row) => row.line),
           links,
+          cleaning: Object.fromEntries(
+            chosen.map((row) => [
+              row.line,
+              parseCleaning(cleaning[row.line] ?? "") ?? 0,
+            ])
+          ),
         });
         if (!result.ok) {
           setError(result.error);
@@ -115,7 +151,7 @@ export default function AirbnbCsvImporter({
         }
         setRows([]);
         setSuccess(
-          `${result.imported} reserva(s) lançada(s).` +
+          `${result.imported} reserva(s) e ${result.cleanings} faxina(s) lançada(s).` +
             (result.skipped > 0
               ? ` ${result.skipped} ignorada(s) por já existir(em).`
               : "") +
@@ -188,13 +224,46 @@ export default function AirbnbCsvImporter({
           <section className="rounded-3xl bg-white p-5 shadow-sm sm:p-6">
             <h2 className="text-xl font-bold text-slate-900">2. Confira as reservas</h2>
             <p className="mt-1 text-sm text-slate-600">
-              O valor lançado é o líquido, já sem a taxa do Airbnb, na data do pagamento.
+              O valor lançado é o líquido, já sem a taxa do Airbnb, na data do pagamento. A faxina entra como despesa e sai da base antes da sua comissão. Corrija o valor se pagou diferente, ou deixe 0 para não lançar.
             </p>
+            <div className="mt-4 flex flex-wrap items-end gap-3">
+              <label className="grid gap-2 text-sm font-semibold text-slate-700">
+                Mesma faxina para todas (R$)
+                <input
+                  inputMode="decimal"
+                  placeholder="Ex.: 250"
+                  value={cleaningForAll}
+                  onChange={(event) => setCleaningForAll(event.target.value)}
+                  className="min-h-12 w-48 rounded-xl border border-slate-300 px-4"
+                />
+              </label>
+              <button
+                type="button"
+                disabled={
+                  pending ||
+                  cleaningForAll.trim() === "" ||
+                  parseCleaning(cleaningForAll) === null
+                }
+                onClick={() =>
+                  setCleaning(
+                    Object.fromEntries(
+                      rows.map((row) => [
+                        row.line,
+                        row.cleaningExists ? "0" : cleaningForAll,
+                      ])
+                    )
+                  )
+                }
+                className="min-h-12 rounded-xl bg-blue-950 px-5 font-bold text-white disabled:bg-slate-300 disabled:text-slate-600"
+              >
+                Aplicar a todas
+              </button>
+            </div>
             <div className="mt-4 overflow-x-auto">
               <table className="min-w-full text-left text-sm">
                 <thead className="text-slate-500">
                   <tr>
-                    {["Lançar", "Pagamento", "Reserva", "Anúncio", "Bruto", "Taxa Airbnb", "Líquido", "Situação"].map((title) => (
+                    {["Lançar", "Pagamento", "Reserva", "Anúncio", "Bruto", "Taxa Airbnb", "Líquido", "Faxina", "Base da comissão", "Situação"].map((title) => (
                       <th key={title} className="px-3 py-2">{title}</th>
                     ))}
                   </tr>
@@ -221,6 +290,28 @@ export default function AirbnbCsvImporter({
                       <td className="whitespace-nowrap px-3 py-3">{money(row.grossAmount)}</td>
                       <td className="whitespace-nowrap px-3 py-3">{money(row.serviceFee)}</td>
                       <td className="whitespace-nowrap px-3 py-3 font-bold">{money(row.amount)}</td>
+                      <td className="px-3 py-3">
+                        {isImportable(row.status) && !row.cleaningExists ? (
+                          <input
+                            inputMode="decimal"
+                            aria-label={`Faxina da reserva ${row.code}`}
+                            value={cleaning[row.line] ?? ""}
+                            disabled={pending}
+                            onChange={(event) =>
+                              setCleaning({ ...cleaning, [row.line]: event.target.value })
+                            }
+                            className="min-h-11 w-24 rounded-xl border border-slate-300 px-3"
+                          />
+                        ) : row.cleaningExists ? "Já lançada" : "—"}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 font-bold">
+                        {isImportable(row.status) && !row.cleaningExists
+                          ? money(
+                              (row.amount ?? 0) -
+                                (parseCleaning(cleaning[row.line] ?? "") ?? 0)
+                            )
+                          : "—"}
+                      </td>
                       <td className="min-w-52 px-3 py-3">
                         <span className={`rounded-full px-3 py-1 text-xs font-bold ${STATUS[row.status].className}`}>
                           {STATUS[row.status].label}
@@ -236,14 +327,16 @@ export default function AirbnbCsvImporter({
             <button
               type="button"
               onClick={handleConfirm}
-              disabled={pending || chosen.length === 0 || missingLink}
+              disabled={pending || chosen.length === 0 || missingLink || invalidCleaning}
               className="mt-5 min-h-12 w-full rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white transition hover:bg-emerald-800 disabled:bg-slate-300 disabled:text-slate-600"
             >
               {chosen.length === 0
                 ? "Marque as reservas que deseja lançar"
                 : missingLink
                   ? "Escolha o imóvel de cada anúncio marcado"
-                  : `Lançar ${chosen.length} reserva(s) — ${money(total)}`}
+                  : invalidCleaning
+                    ? "Revise o valor da faxina"
+                    : `Lançar ${revenueRows.length} reserva(s) ${money(total)} e faxinas ${money(cleaningTotal)}`}
             </button>
           </section>
         </>
